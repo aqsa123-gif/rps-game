@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ username }} · Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --accent: #1e90ff;
+            --accent-2: #4fc3ff;
+            --text: #f5f7ff;
+            --muted: #a9b7d9;
+            --win: #34c759;
+            --lose: #ff4d4f;
+            --tie: #f7c948;
+            --bg-grad: radial-gradient(circle at 20% 20%, #153163, #050914 55%),
+                radial-gradient(circle at 80% 0%, #0c356a, transparent 45%),
+                #050914;
+            --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03)),
+                linear-gradient(135deg, rgba(6, 25, 55, 0.95), rgba(4, 16, 40, 0.98));
+        }
+
+        [data-theme="light"] {
+            --accent: #007bff;
+            --accent-2: #339aff;
+            --text: #1a1a1a;
+            --muted: #666;
+            --win: #28a745;
+            --lose: #dc3545;
+            --tie: #ffc107;
+            --bg-grad: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.6));
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-grad);
+            font-family: "Segoe UI", system-ui, sans-serif;
+            color: var(--text);
+            padding: 24px;
+        }
+
+        .glass {
+            width: min(900px, 95vw);
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+            border-radius: 18px;
+            padding: 28px;
+            backdrop-filter: blur(14px);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #03101f;
+            background: linear-gradient(135deg, #1e90ff, #4fc3ff);
+            box-shadow: 0 8px 22px rgba(11, 132, 255, 0.55);
+        }
+
+        .btn.logout {
+            background: linear-gradient(135deg, #ff4d4f, #ff7b7b);
+            box-shadow: 0 8px 22px rgba(255, 77, 79, 0.45);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(8, 22, 48, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                0 8px 26px rgba(0, 0, 0, 0.55);
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 16px;
+            color: #eef3ff;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .label {
+            color: var(--muted);
+        }
+
+        .value {
+            font-weight: 700;
+        }
+
+        .win {
+            color: var(--win);
+        }
+
+        .lose {
+            color: var(--lose);
+        }
+
+        .tie {
+            color: var(--tie);
+        }
+
+        footer {
+            margin-top: 22px;
+            text-align: right;
+        }
+
+        .link {
+            color: var(--accent-2);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 520px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            margin-right: 5px;
+            /* Sits next in flex flow */
+            transition: 0.3s;
+        }
+
+        [data-theme="light"] .theme-toggle {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glass">
+
+        <header>
+            <h1>👤 {{ username }}'s Profile</h1>
+            <div class="actions">
+                <a href="/" class="btn">🎮 Back to Game</a>
+                <a href="/logout" class="btn logout">Logout</a>
+            </div>
+        </header>
+
+
+
+        <div class="grid">
+            <div class="card">
+                <h3>Session Stats</h3>
+                <div class="stat-row">
+                    <span class="label">Wins</span>
+                    <span class="value win">{{ wins }}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Losses</span>
+                    <span class="value lose">{{ losses }}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Ties</span>
+                    <span class="value tie">{{ ties }}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Current Streak</span>
+                    <span class="value">{{ current_streak }}</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>All-Time Records</h3>
+                <div class="stat-row">
+                    <span class="label">High Score</span>
+                    <span class="value">{{ high_score }}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Best Streak</span>
+                    <span class="value">{{ best_streak }}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Current Rank</span>
+                    <span class="value">{{ badge }}</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <a class="link" href="/reset">↺ Reset Session Stats</a>
+        </footer>
+
+    </div>
+
+    <script>
+        // ---------------- THEME LOGIC ----------------
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            const current = html.getAttribute('data-theme');
+
+            if (current === 'light') {
+                html.removeAttribute('data-theme');
+                btn.innerText = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                btn.innerText = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Apply saved theme on load
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+
+        // Update button on load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'light') {
+                const btn = document.getElementById('themeBtn');
+                if (btn) btn.innerText = '☀️';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
